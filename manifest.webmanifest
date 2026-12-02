@@ -9,7 +9,7 @@
   "background_color": "#eef3f8",
   "theme_color": "#eef3f8",
   "icons": [
-    { "src": "https://teams.ishs.us/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "https://teams.ishs.us/icon-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "https://static1.squarespace.com/static/5eee7b10713d7f26177eca20/t/6b104fabbf222d1abbd6cb8c/1796231084233/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "https://static1.squarespace.com/static/5eee7b10713d7f26177eca20/t/6b104f18a5213b07cf12be13/1796230936527/icon-512.png", "sizes": "512x512", "type": "image/png" }
   ]
 }

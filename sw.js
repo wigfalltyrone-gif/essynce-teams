@@ -2,6 +2,8 @@
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
 
+var ICON = 'https://static1.squarespace.com/static/5eee7b10713d7f26177eca20/t/6b104fabbf222d1abbd6cb8c/1796231084233/icon-192.png';
+
 self.addEventListener('push', function (event) {
   var data = {};
   try { data = event.data ? event.data.json() : {}; }
@@ -9,8 +11,8 @@ self.addEventListener('push', function (event) {
   var title = data.title || 'Teams';
   var options = {
     body: data.body || 'You have a new alert.',
-    icon: 'https://teams.ishs.us/icon-192.png',
-    badge: 'https://teams.ishs.us/icon-192.png',
+    icon: ICON,
+    badge: ICON,
     tag: data.tag || 'essynce-teams',
     data: { url: data.url || 'https://ishs.us/essynce-teams' }
   };
