@@ -1,8 +1,17 @@
-<!-- Paste into Squarespace: Settings > Advanced > Code Injection > Header -->
-<link rel="manifest" href="https://teams.ishs.us/manifest.webmanifest">
-<link rel="apple-touch-icon" href="https://static1.squarespace.com/static/5eee7b10713d7f26177eca20/t/6b104f7b82b8ab7e9a330dd3/1796231035484/apple-touch-icon.png">
+<!-- Essynce Teams: PWA + push header snippet. Public key only; never put private keys here. -->
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Teams">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#eef3f8">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<script>
+window.ESSYNCE_VAPID_PUBLIC = "BEa4Pi7chOmMyOSkkOmQu_t85o6ZY0M0koOVcUo6HdeQnSkoHYEulRL0YhOV_WtGhA4ykAJS7DZ_3vzpKqN1rd8";
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function (e) { console.warn('SW register failed', e); });
+  });
+}
+</script>

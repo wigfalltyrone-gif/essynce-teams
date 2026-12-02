@@ -1,33 +1,30 @@
-/* Essynce Teams service worker: push alerts only. No page caching. */
-self.addEventListener('install', function () { self.skipWaiting(); });
-self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
+/* Essynce Teams service worker - push alerts only (no caching) */
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 
-var ICON = 'https://static1.squarespace.com/static/5eee7b10713d7f26177eca20/t/6b104fabbf222d1abbd6cb8c/1796231084233/icon-192.png';
-
-self.addEventListener('push', function (event) {
-  var data = {};
-  try { data = event.data ? event.data.json() : {}; }
-  catch (err) { data = { body: event.data ? event.data.text() : '' }; }
-  var title = data.title || 'Teams';
-  var options = {
-    body: data.body || 'You have a new alert.',
-    icon: ICON,
-    badge: ICON,
-    tag: data.tag || 'essynce-teams',
-    data: { url: data.url || 'https://ishs.us/essynce-teams' }
+self.addEventListener('push', event => {
+  let d = {};
+  try { d = event.data ? event.data.json() : {}; }
+  catch (e) { d = { body: event.data ? event.data.text() : '' }; }
+  const opts = {
+    body: d.body || 'You have a new alert.',
+    icon: '/icon-192.png',
+    badge: '/icon-192.png',
+    tag: d.tag || 'essynce-teams',
+    data: { url: d.url || '/' }
   };
-  event.waitUntil(self.registration.showNotification(title, options));
+  event.waitUntil(self.registration.showNotification(d.title || 'Essynce Teams', opts));
 });
 
-self.addEventListener('notificationclick', function (event) {
+self.addEventListener('notificationclick', event => {
   event.notification.close();
-  var target = (event.notification.data && event.notification.data.url) || 'https://ishs.us/essynce-teams';
+  const url = (event.notification.data && event.notification.data.url) || '/';
   event.waitUntil(
-    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
-      for (var i = 0; i < list.length; i++) {
-        if (list[i].url.indexOf('/essynce-teams') !== -1 && 'focus' in list[i]) return list[i].focus();
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+      for (const c of list) {
+        if ('focus' in c) { c.navigate(url).catch(() => {}); return c.focus(); }
       }
-      return self.clients.openWindow(target);
+      return self.clients.openWindow(url);
     })
   );
 });
